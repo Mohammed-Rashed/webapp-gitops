@@ -35,6 +35,9 @@ spec:
           env:
             - name: APP_VERSION
               value: {{ .Values.app.image.tag | quote }}
+            - name: MYSQL_HOST
+              valueFrom:
+                configMapKeyRef: {name: webapp-config, key: MYSQL_WRITE_HOST}
             - name: MYSQL_USER
               valueFrom:
                 secretKeyRef: {name: {{ required "mysql.existingSecret must name the existing Kubernetes Secret" .Values.mysql.existingSecret | quote }}, key: app-user}
