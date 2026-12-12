@@ -17,6 +17,17 @@ spec:
       labels: {app: webapp-api}
     spec:
       terminationGracePeriodSeconds: 30
+      {{- if .Values.app.preferredNode }}
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: [{{ .Values.app.preferredNode | quote }}]
+      {{- end }}
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
